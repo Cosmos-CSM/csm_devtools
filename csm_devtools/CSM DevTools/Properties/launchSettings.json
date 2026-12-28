@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "CSM DevKit": {
+      "commandName": "Project",
+      "commandLineArgs": "db -sa -wd ../ migrate \r\n\r\n",
+      "sqlDebugging": true
+    }
+  }
+}
