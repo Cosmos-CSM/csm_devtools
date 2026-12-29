@@ -5,7 +5,7 @@ namespace CSM_DevTools.Commands.Abstractions.Bases;
 /// <summary>
 ///     Represents a base cli command.
 /// </summary>
-public class CommandBase
+public abstract class CommandBase
     : Command {
 
     /// <summary>
@@ -44,5 +44,15 @@ public class CommandBase
         foreach (CommandBase subCommand in subCommands) {
             Add(subCommand);
         }
+
+        SetAction(Execute);
     }
+
+    /// <summary>
+    ///     Executes the command.
+    /// </summary>
+    /// <param name="ctx">
+    ///     Command parsing context.
+    /// </param>
+    public abstract Task Execute(ParseResult ctx);
 }

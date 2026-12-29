@@ -46,19 +46,12 @@ public class SyncDatabaseCommand : CommandBase {
         ) {
         _cmdUtils = cmdUtils;
         _dotnetCmdUtils = dotnetCmdUtils;
-
-        SetAction(OnAction);
     }
 
-    /// <summary>
-    ///     Action triggered on command invokation.
-    /// </summary>
-    /// <param name="parseResult">
-    ///     CMD context.
-    /// </param>
-    public async Task OnAction(ParseResult parseResult) {
+    /// <inheritdoc/>
+    public override async Task Execute(ParseResult ctx) {
         // Based on working directory we determine if we are at a solution or project based working dir.
-        string? initWorkingDir = parseResult.GetValue(DatabaseCommand.WorkingDirectoryOption);
+        string? initWorkingDir = ctx.GetValue(DatabaseCommand.WorkingDirectoryOption);
         (string workingDir, bool? isSlnDir) = ("", false);
 
         Dictionary<string, object> viableDbs = DeterminateViableDatabases(workingDir, !(isSlnDir ?? false));

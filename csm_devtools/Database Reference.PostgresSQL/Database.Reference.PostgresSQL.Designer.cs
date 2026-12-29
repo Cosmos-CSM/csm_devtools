@@ -8,7 +8,7 @@ using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
 
 namespace Database_Reference.PostgresSQL;
 
-/// Auto-Generated file by CSM DevKit auto migrations generation per provider (12/28/2026 2:19:31 PM)[UTC]. 
+/// Auto-Generated file by CSM DevKit auto migrations generation per provider (12/29/2026 1:44:31 AM)[UTC]. 
 ///
 ///
 /// Design time dependencies usage can be replaced but everytime a new migration is called they will be overwritten, since

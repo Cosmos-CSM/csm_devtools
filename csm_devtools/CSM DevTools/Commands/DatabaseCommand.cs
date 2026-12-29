@@ -1,4 +1,6 @@
-﻿using CSM_DevTools.Commands.Abstractions.Bases;
+﻿using System.CommandLine;
+
+using CSM_DevTools.Commands.Abstractions.Bases;
 using CSM_DevTools.Options;
 
 namespace CSM_DevTools.Commands;
@@ -61,5 +63,9 @@ public partial class DatabaseCommand : CommandBase {
                     migrateCommand,
                 ]
         ) {
+    }
+
+    public override Task Execute(ParseResult ctx) {
+        throw new NotImplementedException();
     }
 }

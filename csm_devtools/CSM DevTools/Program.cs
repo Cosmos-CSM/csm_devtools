@@ -13,15 +13,17 @@ using CSM_DevTools.Common.Utils.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 
 internal class Program {
-    private static int Main(string[] args) {
+    private async static Task<int> Main(string[] args) {
 
         // Dependency injection setup.
         ServiceCollection services = new();
 
         //Infra
         services.AddSingleton<IFileSystem, FileSystem>();
+        services.AddSingleton<IVersionMonitor, VersionMonitor>();
 
         //Utils
+        services.AddSingleton<ISystemUtils, SystemUtils>();
         services.AddSingleton<IPluginUtils, PluginUtils>();
         services.AddSingleton<IConsoleUtils, ConsoleUtils>();
         services.AddSingleton<IWorkspaceUtils, WorkspaceUtils>();
@@ -35,8 +37,13 @@ internal class Program {
 
         using ServiceProvider serviceProvider = services.BuildServiceProvider();
 
+        IVersionMonitor? versionMonitor = serviceProvider.GetService<IVersionMonitor>();
         IConsoleUtils consoleUtils = serviceProvider.GetRequiredService<IConsoleUtils>();
         try {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            if (versionMonitor != null)
+                await versionMonitor.EnforceToolVersion();
+
 
             RootCommand rootCommand = new("CSM CommandLine tools for processing automatization") {
                 Subcommands = {

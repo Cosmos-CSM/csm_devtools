@@ -15,7 +15,7 @@ partial class DatabaseReferenceAlternativeModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228141933_3f498882-27c3-468a-877f-3d020a357d1c";
+    public override string LastMigrationId => "20261229014432_6d99f362-3174-4d73-81a7-4a24574b1a76";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {

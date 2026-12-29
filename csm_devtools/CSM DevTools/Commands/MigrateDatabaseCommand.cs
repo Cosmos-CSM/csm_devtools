@@ -98,8 +98,6 @@ public class MigrateDatabaseCommand : CommandBase {
         _workspaceUtils = workspaceUtils;
         _dotnetCmdUtils = dotnetCmdUtils;
         _fileTemplateUtils = fileTemplateUtils;
-
-        SetAction(OnAction);
     }
 
     /// <summary>
@@ -117,21 +115,21 @@ public class MigrateDatabaseCommand : CommandBase {
     ///         </item>
     ///     </list>
     /// </summary>  
-    /// <param name="parseResult"></param>
-    public async Task OnAction(ParseResult parseResult) {
+    /// <inheritdoc/>
+    public override async Task Execute(ParseResult ctx) {
         Status statusView = AnsiConsole.Status().Spinner(Spinner.Known.Aesthetic).SpinnerStyle(Style.Parse("cyan3"));
 
         // Remember the format for this property is the context class name: ex. SecurityDatabase, SystemDatabase
-        string? preDatabase = parseResult.GetValue(DatabaseCommand.DatabaseOption);
+        string? preDatabase = ctx.GetValue(DatabaseCommand.DatabaseOption);
 
         // Whether on single project found auto select it.
-        bool autoSelect = parseResult.GetValue(DatabaseCommand.AutoSelectOption) ?? false;
+        bool autoSelect = ctx.GetValue(DatabaseCommand.AutoSelectOption) ?? false;
 
         // Whether the command should auto select all available options for migration.
-        bool selectAll = parseResult.GetValue(DatabaseCommand.SelectAllOption) ?? false;
+        bool selectAll = ctx.GetValue(DatabaseCommand.SelectAllOption) ?? false;
 
         // Pre defined working directory to apply command.
-        string workingDir = parseResult.GetValue(DatabaseCommand.WorkingDirectoryOption)
+        string workingDir = ctx.GetValue(DatabaseCommand.WorkingDirectoryOption)
             ?? Environment.CurrentDirectory;
 
 
@@ -188,7 +186,7 @@ public class MigrateDatabaseCommand : CommandBase {
         }
 
         // Determinating providers for migrations
-        DatabaseProviders[] dbProviders = parseResult.GetValue(DatabaseProvidersOption) ?? [];
+        DatabaseProviders[] dbProviders = ctx.GetValue(DatabaseProvidersOption) ?? [];
         if (dbProviders.Length == 0) {
             DatabaseProviders[] availableProviders = Enum.GetValues<DatabaseProviders>();
 
@@ -207,7 +205,7 @@ public class MigrateDatabaseCommand : CommandBase {
         }
 
         // Finally with the context of what databases to migrate, we migrate them.
-        string comment = parseResult.GetValue(CommentOption) ?? Guid.NewGuid().ToString();
+        string comment = ctx.GetValue(CommentOption) ?? Guid.NewGuid().ToString();
         string slnDir = _workspaceUtils.GetSolutionDirectory(workingDir)
             ?? throw new SystemError(
                     "No solution directory found from workspace",

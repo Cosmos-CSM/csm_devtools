@@ -47,4 +47,15 @@ static public class Constants {
             public const string DatabaseProviderToken = "{DB_PROVIDER_TOKEN}";
         }
     }
+
+    /// <summary>
+    ///     Stores environment variables keys.
+    /// </summary>
+    public struct EnvironmentVariables {
+
+        /// <summary>
+        ///     Environment variable that stores the CSM DevTools releases access url.
+        /// </summary>
+        public const string ToolReleaseUrl = "CSM_DEVTOOLS_RELEASES_URL";
+    }
 }
