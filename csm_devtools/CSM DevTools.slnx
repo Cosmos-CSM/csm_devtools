@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="CSM DevTools/CSM DevTools.csproj" />
+  <Project Path="Database Reference Alternative.PostgresSQL/Database Reference Alternative.PostgresSQL.csproj" />
+  <Project Path="Database Reference Alternative.SQLServer/Database Reference Alternative.SQLServer.csproj" />
+  <Project Path="Database Reference Alternative/Database Reference Alternative.csproj" Id="6445d99d-efe6-4440-9c0c-a329c4e64b13" />
+  <Project Path="Database Reference.PostgresSQL/Database Reference.PostgresSQL.csproj" />
+  <Project Path="Database Reference.SQLServer/Database Reference.SQLServer.csproj" />
+  <Project Path="Database Reference/Database Reference.csproj" />
+  <Project Path="Unit Tests/Unit Tests.csproj" Id="86de490f-e8cc-4eb0-a124-abcf151200fb" />
+</Solution>

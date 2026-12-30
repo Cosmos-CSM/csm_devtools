@@ -14,7 +14,7 @@ on:
       - synchronize
 
 env:
-  DOTNET_VERSION: ${{ vars.DOTNET_VERSION || '10.0.x' }}
+  DOTNET_VERSION: ${{ vars.DOTNET_VERSION || '11.0.x' }}
 
 jobs:
   style_analyze:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env: 
-      WDIR: csm_devkit
+      WDIR: csm_devtools
 
     steps: 
       - uses: actions/checkout@v3
@@ -60,7 +60,7 @@ jobs:
       cancel-in-progress: true
 
     env:
-      WDIR: csm_devkit
+      WDIR: csm_devtools
       TEST_PROJECT: "Unit Tests/Unit Tests.csproj"
 
     steps:

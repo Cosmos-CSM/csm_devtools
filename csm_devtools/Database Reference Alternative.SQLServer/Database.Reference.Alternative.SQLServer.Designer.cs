@@ -1,0 +1,50 @@
+using CSharp_Database_Extension.Abstractions.Bases;
+using CSharp_Database_Extension.Common.Enums;
+using CSharp_Database_Extension.Common.Models;
+using CSharp_Database_Extension.Common.Utils;
+
+using CSharp_Extension.Common.Utils;
+using CSharp_Extension.Common.Utils.Abstractions.Interfaces;
+
+namespace Database_Reference_Alternative.SQLServer;
+
+/// Auto-Generated file by CSM DevKit auto migrations generation per provider (12/29/2026 1:44:30 AM)[UTC]. 
+///
+///
+/// Design time dependencies usage can be replaced but everytime a new migration is called they will be overwritten, since
+/// for design time dependencies are only needed for dependencies requirements and not actual runtime calculations.
+
+public sealed class Database_Reference_Alternative_SQLServer_Designer
+    : DatabaseDesignerBase<DatabaseReferenceAlternative> {
+
+    public Database_Reference_Alternative_SQLServer_Designer() 
+        : base(
+            new ConsoleUtils()
+        ) {
+    }
+
+    override public DatabaseReferenceAlternative CreateDatabase(string[] args) {
+        /// Please replace signature after migration file is generated.
+        DatabaseOptions<DatabaseReferenceAlternative> options = new() {
+            Provider = DatabaseProviders.SQLServer,
+            Migrations = GetType().Assembly,
+            Signature = "_",
+            ConnectionOptions = new DatabaseConnection {
+                Host = "",
+                Name = "",
+                User = "_",
+                Password = "_",
+            }
+        };
+
+        ISystemUtils systemUtils = new SystemUtils();
+        return new DatabaseReferenceAlternative(
+                options,
+                new DatabaseDeps {
+                    SystemUtils = systemUtils,
+                    ConsoleUtils = _consoleUtils,
+                    DatabaseUtils = new DatabaseUtils(systemUtils),
+                }
+            );
+    }
+}
