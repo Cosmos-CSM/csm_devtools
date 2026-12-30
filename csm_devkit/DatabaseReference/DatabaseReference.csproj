@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+<<<<<<<< HEAD:csm_devtools/Database Reference Alternative/Database Reference Alternative.csproj
+    <RootNamespace>Database_Reference_Alternative</RootNamespace>
+========
+>>>>>>>> 60381d3cc1cfdd2e4116776b559ea532290fc752:csm_devkit/DatabaseReference/DatabaseReference.csproj
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CSharp.Database.Extension" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>
